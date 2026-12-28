@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTH Lab — Creative Tourism & Heritage Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #8B3A3A;
+      --accent-soft: #F5ECEC;
+      --border: #E7E5E4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Georgian', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif Georgian', 'Cormorant Garamond', Georgia, serif;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+    .brand strong { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; letter-spacing: 0.04em; color: var(--accent); line-height: 1.1; }
+    .brand span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .lang-btn {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+      overflow: hidden; background: var(--surface);
+    }
+    .lang-btn button {
+      border: none; background: transparent; padding: 6px 12px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; color: var(--muted); transition: all .2s;
+    }
+    .lang-btn button.active { background: var(--accent); color: #fff; }
+    .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.18; max-width: 820px; margin-bottom: 20px; }
+    .hero p { font-size: 1.08rem; color: var(--muted); max-width: 680px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 6px;
+      text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: all .2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #702d2d; }
+    .btn-outline { border: 1px solid var(--ink); color: var(--ink); background: transparent; }
+    .btn-outline:hover { background: var(--ink); color: #fff; }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 40px; max-width: 680px; }
+    .section-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .section-head h2 { font-size: 2rem; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 28px; transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(28,25,23,0.06); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--ink); }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 500;
+      cursor: pointer; transition: all .2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); padding: 3px 10px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .founder-box {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 36px;
+    }
+    .contact-box {
+      background: var(--ink); color: #FAF9F6; border-radius: 12px; padding: 48px 36px; text-align: center;
+    }
+    .contact-box h2 { color: #fff; margin-bottom: 12px; }
+    .contact-box p { color: #D6D3D1; max-width: 560px; margin: 0 auto 24px; }
+    .contact-box a { color: #F5ECEC; font-weight: 600; text-decoration: none; border-bottom: 1px solid #8B3A3A; padding-bottom: 2px; }
+    footer { padding: 36px 0; text-align: center; color: var(--muted); font-size: 0.84rem; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .founder-box { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <strong>CTH Lab</strong>
+        <span data-ka="შემოქმედებითი ტურიზმი და მემკვიდრეობა" data-en="Creative Tourism & Heritage">შემოქმედებითი ტურიზმი და მემკვიდრეობა</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about" data-ka="ჩვენ შესახებ" data-en="About">ჩვენ შესახებ</a></li>
+        <li><a href="#research" data-ka="მიმართულებები" data-en="Research">მიმართულებები</a></li>
+        <li><a href="#projects" data-ka="პროექტები" data-en="Projects">პროექტები</a></li>
+        <li><a href="#contact" data-ka="კონტაქტი" data-en="Contact">კონტაქტი</a></li>
+      </ul>
+      <div class="lang-btn" role="group" aria-label="Language switcher">
+        <button id="btn-ka" class="active" onclick="setLang('ka')">KA</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container">
+        <div class="badge" data-ka="დამოუკიდებელი კვლევითი ინიციატივა · საქართველო" data-en="Independent Research Initiative · Georgia">
+          დამოუკიდებელი კვლევითი ინიციატივა · საქართველო
+        </div>
+        <h1 data-ka="შემოქმედებითი ტურიზმისა და მემკვიდრეობის ლაბორატორია" data-en="Creative Tourism & Heritage Lab">
+          შემოქმედებითი ტურიზმისა და მემკვიდრეობის ლაბორატორია
+        </h1>
+        <p data-ka="CTH Lab არის დამოუკიდებელი კვლევითი სივრცე, რომელიც შეისწავლის კულტურული მემკვიდრეობის დაცვის, შემოქმედებითი ტურიზმისა და ადგილობრივი თემების მდგრადი განვითარების გადაკვეთას." data-en="CTH Lab is an independent research space exploring the intersection of cultural heritage preservation, creative tourism, and sustainable community development.">
+          CTH Lab არის დამოუკიდებელი კვლევითი სივრცე, რომელიც შეისწავლის კულტურული მემკვიდრეობის დაცვის, შემოქმედებითი ტურიზმისა და ადგილობრივი თემების მდგრადი განვითარების გადაკვეთას.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-ka="კვლევითი პროექტები" data-en="Research Projects">კვლევითი პროექტები</a>
+          <a href="#about" class="btn btn-outline" data-ka="მისია და კონცეფცია" data-en="Mission & Concept">მისია და კონცეფცია</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="founder-box">
+          <div>
+            <div class="section-label" data-ka="ჩვენ შესახებ" data-en="About the Lab">ჩვენ შესახებ</div>
+            <h2 class="serif" style="margin-bottom:14px;" data-ka="მეცნიერება, მემკვიდრეობა და ინოვაციური გამოცდილება" data-en="Scholarship, Heritage & Innovative Experience">
+              მეცნიერება, მემკვიდრეობა და ინოვაციური გამოცდილება
+            </h2>
+            <p style="color:var(--muted); margin-bottom:14px;" data-ka="ლაბორატორია აერთიანებს აკადემიურ ანალიზსა და პრაქტიკაზე ორიენტირებულ მიდგომებს — სამუშაო ნაშრომების (Working Papers), კვლევითი ანგარიშებისა და საერთაშორისო თანამშრომლობის გზით, იგი ხელს უწყობს ინოვაციური, გამოცდილებაზე დაფუძნებული ტურისტული მოდელების ჩამოყალიბებას." data-en="Bridging rigorous academic inquiry with practice-oriented insights, the Lab develops open-access working papers, analytical reports, and collaborative frameworks that support innovative, experience-based tourism models across Georgia and beyond.">
+              ლაბორატორია აერთიანებს აკადემიურ ანალიზსა და პრაქტიკაზე ორიენტირებულ მიდგომებს — სამუშაო ნაშრომების (Working Papers), კვლევითი ანგარიშებისა და საერთაშორისო თანამშრომლობის გზით, იგი ხელს უწყობს ინოვაციური, გამოცდილებაზე დაფუძნებული ტურისტული მოდელების ჩამოყალიბებას.
+            </p>
+          </div>
+          <div style="border-left: 3px solid var(--accent); padding-left: 24px;">
+            <div class="section-label" data-ka="დამფუძნებელი და ხელმძღვანელი" data-en="Founder & Lead Researcher">დამფუძნებელი და ხელმძღვანელი</div>
+            <h3 class="serif" style="font-size:1.5rem; margin-bottom:8px;" data-ka="მაია ღვინჯილია" data-en="Maia Ghvinjilia">მაია ღვინჯილია</h3>
+            <p style="font-size:0.9rem; color:var(--muted);" data-ka="კულტურული და მემკვიდრეობის ტურიზმის მკვლევარი. საერთაშორისო აკადემიური ქსელების (მათ შორის COST Action) მონაწილე." data-en="Researcher in cultural and heritage tourism. Active participant in international academic networks, including COST Actions.">
+              კულტურული და მემკვიდრეობის ტურიზმის მკვლევარი. საერთაშორისო აკადემიური ქსელების (მათ შორის COST Action) მონაწილე.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label" data-ka="ძირითადი მიმართულებები" data-en="Core Focus">ძირითადი მიმართულებები</div>
+          <h2 data-ka="კვლევითი პრიორიტეტები" data-en="Research Priorities">კვლევითი პრიორიტეტები</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 data-ka="კულტურული და მემკვიდრეობის ტურიზმი" data-en="Cultural & Heritage Tourism">კულტურული და მემკვიდრეობის ტურიზმი</h3>
+            <p data-ka="მატერიალური და არამატერიალური კულტურული მემკვიდრეობის მდგრადი ინტეგრაცია ტურიზმის ეკონომიკაში." data-en="Sustainable integration of tangible and intangible cultural heritage into the tourism economy.">მატერიალური და არამატერიალური კულტურული მემკვიდრეობის მდგრადი ინტეგრაცია ტურიზმის ეკონომიკაში.</p>
+          </div>
+          <div class="card">
+            <h3 data-ka="შემოქმედებითი და გამოცდილებითი მოდელები" data-en="Creative & Experiential Models">შემოქმედებითი და გამოცდილებითი მოდელები</h3>
+            <p data-ka="ადგილობრივ თემებზე დაფუძნებული ინოვაციური ტურისტული პროდუქტებისა და გამოცდილებების დიზაინი." data-en="Designing innovative, community-based tourism products and immersive visitor experiences.">ადგილობრივ თემებზე დაფუძნებული ინოვაციური ტურისტული პროდუქტებისა და გამოცდილებების დიზაინი.</p>
+          </div>
+          <div class="card">
+            <h3 data-ka="მდგრადობა და მოწყვლადობა" data-en="Resilience & Vulnerability">მდგრადობა და მოწყვლადობა</h3>
+            <p data-ka="მთიან და მოწყვლად რეგიონებში მემკვიდრეობის დაცვა და საერთაშორისო აკადემიური თანამშრომლობა." data-en="Protecting heritage in vulnerable and mountainous regions through international academic collaboration.">მთიან და მოწყვლად რეგიონებში მემკვიდრეობის დაცვა და საერთაშორისო აკადემიური თანამშრომლობა.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label" data-ka="მიმდინარე პორტფოლიო" data-en="Research Portfolio">მიმდინარე პორტფოლიო</div>
+          <h2 data-ka="კვლევითი პროექტები" data-en="Research Projects">კვლევითი პროექტები</h2>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProjects('all', this)" data-ka="ყველა" data-en="All">ყველა</button>
+          <button class="filter-btn" onclick="filterProjects('heritage', this)" data-ka="მემკვიდრეობა" data-en="Heritage">მემკვიდრეობა</button>
+          <button class="filter-btn" onclick="filterProjects('creative', this)" data-ka="შემოქმედებითი ტურიზმი" data-en="Creative Tourism">შემოქმედებითი ტურიზმი</button>
+          <button class="filter-btn" onclick="filterProjects('resilience', this)" data-ka="მოწყვლადობა" data-en="Resilience">მოწყვლადობა</button>
+        </div>
+
+        <div class="grid-3" id="project-grid">
+          <div class="card project-card" data-category="heritage">
+            <span class="tag" data-ka="ნოქალაქევი" data-en="Nokalakevi">ნოქალაქევი</span>
+            <h3 data-ka="კულტურული ტურიზმი და ადგილობრივი ეკონომიკა" data-en="Cultural Tourism & Local Economy">კულტურული ტურიზმი და ადგილობრივი ეკონომიკა</h3>
+            <p data-ka="არქეოლოგიური და არქიტექტურული მემკვიდრეობის გავლენა ადგილობრივი თემის ეკონომიკურ გაძლიერებაზე." data-en="Assessing the impact of archaeological and architectural heritage on local community empowerment.">არქეოლოგიური და არქიტექტურული მემკვიდრეობის გავლენა ადგილობრივი თემის ეკონომიკურ გაძლიერებაზე.</p>
+          </div>
+          <div class="card project-card" data-category="creative">
+            <span class="tag" data-ka="თბილისი" data-en="Tbilisi">თბილისი</span>
+            <h3 data-ka="ღამის კულტურული ტურიზმი" data-en="Night-Time Cultural Tourism">ღამის კულტურული ტურიზმი</h3>
+            <p data-ka="ურბანული სივრცეების შემოქმედებითი ათვისება და ღამის კულტურული გამოცდილების კვლევა." data-en="Creative activation of urban spaces and exploration of night-time cultural experiences.">ურბანული სივრცეების შემოქმედებითი ათვისება და ღამის კულტურული გამოცდილების კვლევა.</p>
+          </div>
+          <div class="card project-card" data-category="resilience">
+            <span class="tag" data-ka="ხევსურეთი" data-en="Khevsureti">ხევსურეთი</span>
+            <h3 data-ka="კულტურული მემკვიდრეობის მოწყვლადობა" data-en="Heritage Vulnerability">კულტურული მემკვიდრეობის მოწყვლადობა</h3>
+            <p data-ka="მაღალმთიანი რეგიონების არქიტექტურული და კულტურული მემკვიდრეობის რისკების ანალიზი." data-en="Risk assessment of architectural and cultural heritage in high-mountainous regions.">მაღალმთიანი რეგიონების არქიტექტურული და კულტურული მემკვიდრეობის რისკების ანალიზი.</p>
+          </div>
+          <div class="card project-card" data-category="resilience">
+            <span class="tag" data-ka="აფხაზეთი" data-en="Abkhazia">აფხაზეთი</span>
+            <h3 data-ka="ცოცხალი მემკვიდრეობა და იძულებითი გადაადგილება" data-en="Living Heritage & Displacement">ცოცხალი მემკვიდრეობა და იძულებითი გადაადგილება</h3>
+            <p data-ka="არამატერიალური კულტურული მეხსიერების შენარჩუნება იძულებით გადაადგილების კონტექსტში." data-en="Preservation of intangible cultural memory in contexts of forced displacement.">არამატერიალური კულტურული მეხსიერების შენარჩუნება იძულებით გადაადგილების კონტექსტში.</p>
+          </div>
+          <div class="card project-card" data-category="heritage">
+            <span class="tag" data-ka="ზემო სვანეთი" data-en="Upper Svaneti">ზემო სვანეთი</span>
+            <h3 data-ka="გასტრონომიული მემკვიდრეობა" data-en="Gastronomic Heritage">გასტრონომიული მემკვიდრეობა</h3>
+            <p data-ka="ადგილობრივი კულინარიული ტრადიციები, როგორც ცოცხალი მემკვიდრეობისა და ტურიზმის რესურსი." data-en="Local culinary traditions as a vital resource for living heritage and sustainable tourism.">ადგილობრივი კულინარიული ტრადიციები, როგორც ცოცხალი მემკვიდრეობისა და ტურიზმის რესურსი.</p>
+          </div>
+          <div class="card project-card" data-category="creative">
+            <span class="tag" data-ka="ინოვაცია" data-en="Innovation">ინოვაცია</span>
+            <h3 data-ka="გამოცდილებითი ტურიზმის პროდუქტები" data-en="Experiential Tourism Products">გამოცდილებითი ტურიზმის პროდუქტები</h3>
+            <p data-ka="ინოვაციური, მონაწილეობითი ტურისტული მოდელების შემუშავება საქართველოს რეგიონებისთვის." data-en="Developing innovative, participatory tourism models tailored for regions of Georgia.">ინოვაციური, მონაწილეობითი ტურისტული მოდელების შემუშავება საქართველოს რეგიონებისთვის.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom:none;">
+      <div class="container">
+        <div class="contact-box">
+          <h2 class="serif" data-ka="თანამშრომლობისთვის დაგვიკავშირდით" data-en="Collaborate with Us">თანამშრომლობისთვის დაგვიკავშირდით</h2>
+          <p data-ka="მოხარული ვიქნებით ვითანამშრომლოთ მკვლევრებთან, კულტურული მემკვიდრეობის ორგანიზაციებთან და საერთაშორისო პარტნიორებთან." data-en="We welcome inquiries from fellow researchers, cultural institutions, and international partners interested in joint projects.">
+            მოხარული ვიქნებით ვითანამშრომლოთ მკვლევრებთან, კულტურული მემკვიდრეობის ორგანიზაციებთან და საერთაშორისო პარტნიორებთან.
+          </p>
+          <a href="mailto:contact@cthlab.ge">contact@cthlab.ge</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 CTH Lab — Creative Tourism & Heritage Lab. Independent Research Initiative · Georgia.
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.querySelectorAll('[data-ka]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
